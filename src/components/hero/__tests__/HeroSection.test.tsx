@@ -32,7 +32,7 @@ describe('HeroSection', () => {
     expect(heading.className).toContain('whitespace-nowrap');
   });
 
-  it('exposes all five identity words accessibly', () => {
+  it('exposes all ten identity words accessibly', () => {
     render(
       <HeroSection
         fullName={PORTFOLIO_DATA.fullName}
@@ -41,11 +41,22 @@ describe('HeroSection', () => {
       />
     );
 
-    expect(screen.getByText('Datacenter Technician')).toBeInTheDocument();
-    expect(screen.getByText('System Admin')).toBeInTheDocument();
-    expect(screen.getByText('AI-Assisted Indie Software Developer')).toBeInTheDocument();
-    expect(screen.getByText('Cybersecurity Enthusiast')).toBeInTheDocument();
-    expect(screen.getByText('Network Engineer')).toBeInTheDocument();
+    const expectedLabels = [
+      'Datacenter Technician',
+      'System Admin',
+      'AI-Assisted Indie Software Developer',
+      'Cybersecurity Enthusiast',
+      'Network Engineer',
+      'Sneakerhead',
+      'Digital/Sketch Artist',
+      'Semi-Nomad',
+      'Street Fashion Enthusiast',
+      '& more',
+    ];
+
+    for (const label of expectedLabels) {
+      expect(screen.getByText(label)).toBeInTheDocument();
+    }
   });
 
   it('toggles between Pause motion and Resume motion without aria-pressed conflict', () => {

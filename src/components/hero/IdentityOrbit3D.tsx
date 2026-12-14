@@ -105,7 +105,7 @@ function createPillTexture(label: string): PillTextureResult {
   texture.anisotropy = 8;
   texture.needsUpdate = true;
 
-  const worldHeight = 0.255;
+  const worldHeight = 0.225;
   const worldWidth = (width / height) * worldHeight;
 
   return { texture, worldWidth, worldHeight };
@@ -114,6 +114,7 @@ function createPillTexture(label: string): PillTextureResult {
 interface OrbitPillProps {
   word: IdentityWord;
   index: number;
+  totalCount: number;
   animationRef: React.MutableRefObject<HeroAnimationState>;
   elapsedRef: React.MutableRefObject<number>;
   prefersReducedMotion: boolean;
@@ -123,6 +124,7 @@ interface OrbitPillProps {
 function OrbitPill({
   word,
   index,
+  totalCount,
   animationRef,
   elapsedRef,
   prefersReducedMotion,
@@ -152,13 +154,13 @@ function OrbitPill({
 
     const orbit = computeOrbitPosition(scaledWord, elapsedRef.current, 0.2, 0.065);
 
-    // Staggered Stage 3 emergence so each phrase floats gracefully into orbit
+    // Staggered Stage 3 emergence scaled cleanly to any number of orbiting phrases
     const rawReveal = prefersReducedMotion
       ? 1
       : animationRef.current.orbitProgress;
-    const staggerStart = index * 0.12;
+    const staggerStart = (index / Math.max(totalCount, 1)) * 0.55;
     const localReveal = THREE.MathUtils.clamp(
-      (rawReveal - staggerStart) / (1 - staggerStart * 0.65),
+      (rawReveal - staggerStart) / (1 - staggerStart),
       0,
       1
     );
@@ -220,6 +222,7 @@ export function IdentityOrbit3D({
           key={word.id}
           word={word}
           index={index}
+          totalCount={words.length}
           animationRef={animationRef}
           elapsedRef={elapsedRef}
           prefersReducedMotion={prefersReducedMotion}
