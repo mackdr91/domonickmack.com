@@ -34,6 +34,9 @@ export default function HomePage() {
         <ProjectsSection projects={PORTFOLIO_DATA.projects} />
         <ExperienceSection
           experience={PORTFOLIO_DATA.experience}
+          education={PORTFOLIO_DATA.education}
+          certifications={PORTFOLIO_DATA.certifications}
+          honors={PORTFOLIO_DATA.honors}
           skills={PORTFOLIO_DATA.skills}
         />
         <ContactSection

@@ -36,8 +36,16 @@ export interface ExperienceItem {
   id: string;
   role: string;
   organization: string;
+  location?: string;
   period: string;
   highlights: string[];
+}
+
+export interface EducationItem {
+  id: string;
+  institution: string;
+  program: string;
+  period: string;
 }
 
 export interface SkillGroup {
@@ -85,5 +93,8 @@ export interface PortfolioConfig {
   identityWords: IdentityWord[];
   projects: ProjectItem[];
   experience: ExperienceItem[];
+  education: EducationItem[];
+  certifications: string[];
+  honors: string[];
   skills: SkillGroup[];
 }
