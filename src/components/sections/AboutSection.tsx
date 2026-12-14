@@ -1,49 +1,90 @@
 /**
  * Author: Domonick Mack
  * Date: 2026-12-14
- * Description: Editorial About section highlighting Domonick's five core technical disciplines from datacenter racks to AI-assisted software.
+ * Description: Revamped editorial About section featuring U.S. Navy Veteran & Googler highlights, personal interests, and core technical disciplines.
  */
 
-import { Cpu, Network, Server, Shield, Terminal } from 'lucide-react';
+import {
+  Anchor,
+  Building2,
+  Cpu,
+  Footprints,
+  Network,
+  Pencil,
+  Plane,
+  Server,
+  Shield,
+  Shirt,
+  Terminal,
+  Utensils,
+  type LucideIcon,
+} from 'lucide-react';
+import type {
+  AboutCredential,
+  InterestIconKey,
+  InterestItem,
+} from '@/types/portfolio';
 
 interface AboutSectionProps {
   headline: string;
   bio: string[];
+  credentials: AboutCredential[];
+  interests: InterestItem[];
   location: string;
   availability: string;
 }
+
+const CREDENTIAL_ICONS: Record<AboutCredential['iconKey'], LucideIcon> = {
+  navy: Anchor,
+  googler: Building2,
+};
+
+const INTEREST_ICONS: Record<InterestIconKey, LucideIcon> = {
+  cooking: Utensils,
+  traveling: Plane,
+  drawing: Pencil,
+  sneakers: Footprints,
+  streetwear: Shirt,
+};
 
 const DISCIPLINES = [
   {
     icon: Server,
     title: 'Datacenter Technician',
-    detail: 'Hands-on rack, fiber/copper cabling, hardware triage, and high-availability ops.',
+    detail:
+      'Hands-on rack, fiber/copper cabling, hardware triage, and high-availability ops.',
   },
   {
     icon: Terminal,
     title: 'System Admin',
-    detail: 'Linux & server fleet management, containers, backups, and resilient automation.',
+    detail:
+      'Linux & server fleet management, containers, backups, and resilient automation.',
   },
   {
     icon: Network,
     title: 'Network Engineer',
-    detail: 'Segmented VLANs, L2/L3 routing, switching, DNS/VPNs, and clean topology design.',
+    detail:
+      'Segmented VLANs, L2/L3 routing, switching, DNS/VPNs, and clean topology design.',
   },
   {
     icon: Shield,
     title: 'Cybersecurity Enthusiast',
-    detail: 'Hardening, firewall policy audits, log analysis, and defense-in-depth engineering.',
+    detail:
+      'Hardening, firewall policy audits, log analysis, and defense-in-depth engineering.',
   },
   {
     icon: Cpu,
     title: 'AI-Assisted Indie Software Developer',
-    detail: 'Shipping full-stack apps and practical tools with modern TypeScript and AI workflows.',
+    detail:
+      'Shipping full-stack apps and practical tools with modern TypeScript and AI-assisted engineering workflows.',
   },
 ] as const;
 
 export function AboutSection({
   headline,
   bio,
+  credentials,
+  interests,
   location,
   availability,
 }: AboutSectionProps) {
@@ -54,7 +95,7 @@ export function AboutSection({
       className="relative border-t border-[var(--border-subtle)] bg-canvas py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-12 flex flex-col gap-3">
+        <div className="mb-10 flex flex-col gap-3">
           <span className="font-mono text-xs uppercase tracking-[0.26em] text-brass">
             01 / About
           </span>
@@ -66,7 +107,31 @@ export function AboutSection({
           </h2>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-12">
+        {/* Highlight Badges: U.S. Navy Veteran & Googler */}
+        <div className="mb-12 grid gap-4 sm:grid-cols-2">
+          {credentials.map((cred) => {
+            const Icon = CREDENTIAL_ICONS[cred.iconKey];
+            return (
+              <div
+                key={cred.id}
+                className="flex items-center gap-4 rounded-xl border border-[var(--border-strong)] bg-surface/90 p-5"
+              >
+                <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-elevated text-brass">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="font-display text-lg font-semibold text-foreground">
+                    {cred.label}
+                  </p>
+                  <p className="font-mono text-xs text-muted">{cred.sublabel}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="grid gap-10 lg:grid-cols-12">
+          {/* Left Column: Story + Off-the-Clock Interests + Location/Status */}
           <div className="flex flex-col gap-6 lg:col-span-5">
             {bio.map((paragraph, idx) => (
               <p
@@ -77,7 +142,34 @@ export function AboutSection({
               </p>
             ))}
 
-            <dl className="mt-2 grid grid-cols-1 gap-4 rounded-xl border border-[var(--border-subtle)] bg-surface p-5 sm:grid-cols-2">
+            {/* Likes / Off the Clock */}
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-surface p-5">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-brass">
+                Off the Clock &amp; Likes
+              </h3>
+              <ul
+                aria-label="Personal interests"
+                className="mt-3.5 flex flex-wrap gap-2.5"
+              >
+                {interests.map((interest) => {
+                  const Icon = INTEREST_ICONS[interest.iconKey];
+                  return (
+                    <li
+                      key={interest.id}
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-elevated px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-[var(--border-strong)] hover:text-brass-bright"
+                    >
+                      <Icon
+                        className="h-3.5 w-3.5 text-brass"
+                        aria-hidden="true"
+                      />
+                      <span>{interest.label}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <dl className="grid grid-cols-1 gap-4 rounded-xl border border-[var(--border-subtle)] bg-surface p-5 sm:grid-cols-2">
               <div>
                 <dt className="font-mono text-[11px] uppercase tracking-widest text-muted">
                   Location
@@ -97,13 +189,17 @@ export function AboutSection({
             </dl>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            {DISCIPLINES.map((item) => {
+          {/* Right Column: 5 Technical Disciplines (5th spans cleanly across 2 columns) */}
+          <div className="grid gap-4 self-start sm:grid-cols-2 lg:col-span-7">
+            {DISCIPLINES.map((item, idx) => {
               const Icon = item.icon;
+              const isFullWidth = idx === DISCIPLINES.length - 1;
               return (
                 <article
                   key={item.title}
-                  className="group rounded-xl border border-[var(--border-subtle)] bg-surface p-5 transition-colors hover:border-[var(--border-strong)]"
+                  className={`group rounded-xl border border-[var(--border-subtle)] bg-surface p-5 transition-colors hover:border-[var(--border-strong)] ${
+                    isFullWidth ? 'sm:col-span-2' : ''
+                  }`}
                 >
                   <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-elevated text-brass transition-colors group-hover:border-[var(--border-strong)]">
                     <Icon className="h-5 w-5" aria-hidden="true" />

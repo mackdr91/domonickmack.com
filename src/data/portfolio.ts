@@ -12,8 +12,30 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
     'Building resilient infrastructure, hardened networks, and AI-assisted software from rack to browser.',
   tagline: 'Infrastructure · Security · AI-Assisted Engineering',
   bio: [
-    'I bridge the physical layer of mission-critical datacenters with modern systems administration, network engineering, and security-first software development.',
-    'From racking and cabling high-availability servers to hardening Linux fleets, routing enterprise networks, and shipping AI-assisted indie applications, I love understanding how every layer of the stack fits together.',
+    'U.S. Navy veteran and Googler bridging the physical layer of mission-critical datacenters with modern systems administration, network engineering, and security-first software development.',
+    'From racking and cabling high-availability servers to hardening Linux fleets, architecting networks, and shipping AI-assisted indie applications, I bring military precision and builder curiosity to every layer of the stack.',
+    'Away from the racks and terminal, you will usually find me in the kitchen experimenting with new recipes, traveling somewhere new, sketching digital art, or hunting for my next pair of sneakers and streetwear pieces.',
+  ],
+  credentials: [
+    {
+      id: 'navy-veteran',
+      label: 'U.S. Navy Veteran',
+      sublabel: 'Military Service & Operations Discipline',
+      iconKey: 'navy',
+    },
+    {
+      id: 'googler',
+      label: 'Googler',
+      sublabel: 'Hyperscale Datacenter & Infrastructure',
+      iconKey: 'googler',
+    },
+  ],
+  interests: [
+    { id: 'cooking', label: 'Cooking', iconKey: 'cooking' },
+    { id: 'traveling', label: 'Traveling', iconKey: 'traveling' },
+    { id: 'drawing', label: 'Drawing', iconKey: 'drawing' },
+    { id: 'sneakers', label: 'Sneakers', iconKey: 'sneakers' },
+    { id: 'streetwear', label: 'Streetwear Fashion', iconKey: 'streetwear' },
   ],
   email: 'hello@domonickmack.com',
   location: 'United States',

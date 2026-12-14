@@ -51,11 +51,33 @@ export interface SocialLink {
   handle: string;
 }
 
+export type InterestIconKey =
+  | 'cooking'
+  | 'traveling'
+  | 'drawing'
+  | 'sneakers'
+  | 'streetwear';
+
+export interface AboutCredential {
+  id: string;
+  label: string;
+  sublabel: string;
+  iconKey: 'navy' | 'googler';
+}
+
+export interface InterestItem {
+  id: string;
+  label: string;
+  iconKey: InterestIconKey;
+}
+
 export interface PortfolioConfig {
   fullName: string;
   headline: string;
   tagline: string;
   bio: string[];
+  credentials: AboutCredential[];
+  interests: InterestItem[];
   email: string;
   location: string;
   availability: string;

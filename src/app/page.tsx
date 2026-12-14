@@ -26,6 +26,8 @@ export default function HomePage() {
         <AboutSection
           headline={PORTFOLIO_DATA.headline}
           bio={PORTFOLIO_DATA.bio}
+          credentials={PORTFOLIO_DATA.credentials}
+          interests={PORTFOLIO_DATA.interests}
           location={PORTFOLIO_DATA.location}
           availability={PORTFOLIO_DATA.availability}
         />
