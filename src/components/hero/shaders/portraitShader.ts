@@ -60,8 +60,9 @@ export const PORTRAIT_FRAGMENT_SHADER = /* glsl */ `
     float directionalRim = max(0.0, dot(normalize(edgeNormal + vec2(0.0001)), lightDir));
     float rimGlow = edgeStrength * (0.28 + 0.72 * directionalRim) * uRimIntensity * studioFade;
 
-    // Gentle warm studio key-light lift on dark surfaces
-    vec3 finalRgb = colorSample.rgb + uRimColor * rimGlow * 0.78;
+    // Natural studio exposure & midtone lift so skin tones and details pop against obsidian
+    vec3 liftedRgb = pow(max(colorSample.rgb, vec3(0.0001)), vec3(0.86)) * 1.14;
+    vec3 finalRgb = clamp(liftedRgb + uRimColor * rimGlow * 0.72, 0.0, 1.0);
 
     gl_FragColor = vec4(finalRgb, alpha * studioFade * uRevealAlpha);
   }
