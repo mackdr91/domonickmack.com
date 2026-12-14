@@ -1,0 +1,57 @@
+# Author: Domonick Mack
+# Date: 2026-12-14
+# Description: GitHub Actions CI pipeline for header checks, secret scanning, linting, typechecking, unit tests, and Next.js build.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Verify author headers on source files
+        run: |
+          missing=0
+          for f in $(find src scripts -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.mjs" -o -name "*.py" \) 2>/dev/null); do
+            if ! head -n 10 "$f" | grep -q "Author: Domonick Mack"; then
+              echo "Missing author header: $f"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Scan for accidental secrets
+        run: |
+          if git grep -nE "(AIza[0-9A-Za-z_-]{35}|sk-[0-9A-Za-z]{20,}|ghp_[0-9A-Za-z]{36}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY)" -- ':!.github/workflows/ci.yml' ':!.agents/skills/**'; then
+            echo "Potential secret pattern detected!"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build

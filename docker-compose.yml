@@ -1,0 +1,25 @@
+# Author: Domonick Mack
+# Date: 2026-12-14
+# Description: Docker Compose orchestration for local development of domonickmack.com.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_TELEMETRY_DISABLED=1
+      - WATCHPACK_POLLING=true
+    volumes:
+      - .:/app
+      - web_node_modules:/app/node_modules
+      - web_next_cache:/app/.next
+    restart: unless-stopped
+
+volumes:
+  web_node_modules:
+  web_next_cache:
