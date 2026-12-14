@@ -56,7 +56,7 @@ export function DepthPortraitMesh({
         uMouse: { value: new THREE.Vector2(0, 0) },
         uParallaxStrength: { value: 0.0 },
         uRimIntensity: { value: 0 },
-        uRevealAlpha: { value: 1 },
+        uRevealAlpha: { value: 0 },
         uRimColor: { value: new THREE.Color('#D4AF6A') },
       },
     });
@@ -76,23 +76,16 @@ export function DepthPortraitMesh({
       ? 1
       : animationRef.current.portraitProgress;
 
-    // Stage 1: Head & shoulders pop up cleanly from below the lower stage, then rest completely still
-    const baseRestingY = -0.46;
-    const startY = -3.35;
-
-    // Slight horizontal offset (-0.14) centers Domonick's head on the vertical axis
+    // Stage 1: Smooth studio fade-in at resting position (no upward pop-up)
     mesh.position.x = -0.14;
-    mesh.position.y = THREE.MathUtils.lerp(startY, baseRestingY, progress);
+    mesh.position.y = -0.46;
     mesh.position.z = 0;
-
-    const scale = THREE.MathUtils.lerp(0.9, 1.0, progress);
-    mesh.scale.set(scale, scale, 1);
-
+    mesh.scale.set(1, 1, 1);
     mesh.rotation.set(0, 0, 0);
 
-    // Update shader uniforms (static studio rim lighting, zero face distortion)
+    // Smooth opacity and brass rim-light fade-in
     shaderMaterial.uniforms.uRimIntensity.value = progress;
-    shaderMaterial.uniforms.uRevealAlpha.value = Math.min(1, progress * 1.35);
+    shaderMaterial.uniforms.uRevealAlpha.value = progress;
   });
 
   return (

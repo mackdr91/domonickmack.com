@@ -30,7 +30,6 @@ export function HeroSection({
 }: HeroSectionProps) {
   const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [webglReady, setWebglReady] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
 
   const nameRef = useRef<HTMLHeadingElement>(null);
@@ -51,7 +50,7 @@ export function HeroSection({
   }, []);
 
   // Run 3-stage GSAP choreography:
-  // 1) Portrait pops up smoothly from bottom
+  // 1) Portrait fades in smoothly on load
   // 2) Slow, single-line reveal of "Domonick Mack" above head
   // 3) 5 identity phrases float into 3D orbit around head
   useEffect(() => {
@@ -94,11 +93,11 @@ export function HeroSection({
         gsap.set(subtitleEl, { opacity: 0, y: 12 });
       }
 
-      // Stage 1: Head & portrait pop up smoothly (0.0s - 1.15s)
+      // Stage 1: Smooth portrait fade-in on load (0.0s - 1.4s)
       tl.to(animationRef.current, {
         portraitProgress: 1,
-        duration: 1.15,
-        ease: 'back.out(1.25)',
+        duration: 1.4,
+        ease: 'power2.inOut',
       });
 
       // Stage 2: Slow, cinematic single-line name reveal above head (0.85s - 2.35s)
@@ -145,10 +144,6 @@ export function HeroSection({
     return () => ctx.revert();
   }, [prefersReducedMotion]);
 
-  const handlePortraitReady = useCallback(() => {
-    setWebglReady(true);
-  }, []);
-
   const handleWebGLError = useCallback(() => {
     setWebglFailed(true);
   }, []);
@@ -183,23 +178,20 @@ export function HeroSection({
 
       {/* Center 3D Stage (Portrait + 3D Orbiting Identity Words) */}
       <div className="pointer-events-auto absolute inset-0 z-10 flex items-end justify-center pt-20">
-        {/* High-priority LCP static cutout fallback (shown instantly before WebGL mounts or if WebGL is unavailable) */}
-        <div
-          className={`pointer-events-none absolute inset-x-0 bottom-0 flex justify-center transition-opacity duration-500 ${
-            webglReady && !webglFailed ? 'opacity-0' : 'opacity-100'
-          }`}
-          aria-hidden={webglReady && !webglFailed}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/portrait-cutout.webp"
-            alt={`${fullName} portrait`}
-            width={1024}
-            height={1024}
-            fetchPriority="high"
-            className="h-[min(72vh,640px)] w-auto max-w-none -translate-x-3 object-contain [mask-image:linear-gradient(to_top,transparent_0%,black_18%)]"
-          />
-        </div>
+        {/* Static cutout fallback shown only when WebGL is unavailable or reduced motion is preferred */}
+        {webglFailed && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/portrait-cutout.webp"
+              alt={`${fullName} portrait`}
+              width={1024}
+              height={1024}
+              fetchPriority="high"
+              className="h-[min(72vh,640px)] w-auto max-w-none -translate-x-3 object-contain [mask-image:linear-gradient(to_top,transparent_0%,black_18%)]"
+            />
+          </div>
+        )}
 
         {/* Interactive Three.js 2.5D Portrait & Orbiting Words Canvas */}
         {!webglFailed && (
@@ -209,7 +201,6 @@ export function HeroSection({
               animationRef={animationRef}
               isPaused={isPaused}
               prefersReducedMotion={prefersReducedMotion}
-              onPortraitReady={handlePortraitReady}
               onWebGLError={handleWebGLError}
             />
           </div>
