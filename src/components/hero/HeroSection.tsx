@@ -34,6 +34,7 @@ export function HeroSection({
 
   const nameRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
+  const mobilePillsRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<HeroAnimationState>({
     portraitProgress: 0,
     orbitProgress: 0,
@@ -56,6 +57,7 @@ export function HeroSection({
   useEffect(() => {
     const nameEl = nameRef.current;
     const subtitleEl = subtitleRef.current;
+    const mobilePillsEl = mobilePillsRef.current;
 
     if (prefersReducedMotion) {
       animationRef.current.portraitProgress = 1;
@@ -70,6 +72,9 @@ export function HeroSection({
       }
       if (subtitleEl) {
         gsap.set(subtitleEl, { opacity: 1, y: 0 });
+      }
+      if (mobilePillsEl) {
+        gsap.set(mobilePillsEl, { opacity: 1, y: 0 });
       }
       return;
     }
@@ -91,6 +96,9 @@ export function HeroSection({
       }
       if (subtitleEl) {
         gsap.set(subtitleEl, { opacity: 0, y: 12 });
+      }
+      if (mobilePillsEl) {
+        gsap.set(mobilePillsEl, { opacity: 0, y: 16 });
       }
 
       // Stage 1: Smooth portrait fade-in on load (0.0s - 1.4s)
@@ -139,6 +147,19 @@ export function HeroSection({
         },
         1.85
       );
+
+      if (mobilePillsEl) {
+        tl.to(
+          mobilePillsEl,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1.0,
+            ease: 'power2.out',
+          },
+          1.85
+        );
+      }
     });
 
     return () => ctx.revert();
@@ -148,29 +169,32 @@ export function HeroSection({
     setWebglFailed(true);
   }, []);
 
+  const firstRowWords = identityWords.slice(0, Math.ceil(identityWords.length / 2));
+  const secondRowWords = identityWords.slice(Math.ceil(identityWords.length / 2));
+
   return (
     <section
       id="hero"
       aria-label="Introduction"
-      className="studio-backdrop relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden px-4 pb-8 pt-24 sm:px-6"
+      className="studio-backdrop relative flex min-h-[100dvh] w-full flex-col items-center justify-between overflow-hidden px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-20 sm:px-6 sm:pb-8 sm:pt-24"
     >
       {/* Subtle architectural hairline ring behind the portrait */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[54%] h-[min(74vw,540px)] w-[min(74vw,540px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--border-subtle)] opacity-55"
+        className="pointer-events-none absolute left-1/2 top-[50%] h-[min(78vw,460px)] w-[min(78vw,460px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--border-subtle)] opacity-55 sm:top-[54%] sm:h-[min(74vw,540px)] sm:w-[min(74vw,540px)]"
       />
 
       {/* Stage 2: Single-line Name Reveal positioned cleanly above Domonick's head */}
       <div className="relative z-20 flex w-full max-w-5xl flex-col items-center text-center">
         <p
           ref={subtitleRef}
-          className="mb-3 font-mono text-[11px] uppercase tracking-[0.28em] text-brass sm:text-xs"
+          className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.22em] text-brass sm:mb-3 sm:text-xs sm:tracking-[0.28em]"
         >
           {tagline}
         </p>
         <h1
           ref={nameRef}
-          className="hero-name-gradient whitespace-nowrap font-display text-[clamp(2.25rem,7.5vw,5.75rem)] font-bold leading-none tracking-tight"
+          className="hero-name-gradient whitespace-nowrap font-display text-[clamp(2rem,8.8vw,5.75rem)] font-bold leading-none tracking-tight"
         >
           {fullName}
         </h1>
@@ -226,16 +250,52 @@ export function HeroSection({
         ))}
       </ul>
 
+      {/* Phone & portrait-tablet dual-row floating identity ribbon (hidden on >= 1024px where 3D orbit renders) */}
+      <div
+        ref={mobilePillsRef}
+        aria-hidden="true"
+        className="relative z-20 mt-auto mb-4 w-[calc(100%+2rem)] -mx-4 space-y-2.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] lg:hidden"
+      >
+        <div
+          className={`mobile-marquee-track ${isPaused ? 'mobile-marquee-paused' : ''}`}
+        >
+          {[...firstRowWords, ...firstRowWords].map((word, idx) => (
+            <span
+              key={`${word.id}-${idx}`}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-surface/90 px-3.5 py-1.5 font-mono text-[11px] text-foreground backdrop-blur-md"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-brass" />
+              {word.label}
+            </span>
+          ))}
+        </div>
+        <div
+          className={`mobile-marquee-track mobile-marquee-track-reverse ${
+            isPaused ? 'mobile-marquee-paused' : ''
+          }`}
+        >
+          {[...secondRowWords, ...secondRowWords].map((word, idx) => (
+            <span
+              key={`${word.id}-${idx}`}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-surface/90 px-3.5 py-1.5 font-mono text-[11px] text-foreground backdrop-blur-md"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-brass" />
+              {word.label}
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* Bottom Controls: Scroll Cue + WCAG 2.2.2 Pause/Resume Motion Control */}
-      <div className="relative z-20 mt-auto flex w-full max-w-6xl items-end justify-between gap-4">
+      <div className="relative z-20 flex w-full max-w-6xl items-center justify-between gap-4 sm:mt-auto sm:items-end">
         <span className="hidden w-36 sm:inline-block" aria-hidden="true" />
 
         <a
           href="#about"
-          className="group mx-auto flex flex-col items-center gap-2 text-xs font-medium tracking-widest text-muted uppercase transition-colors hover:text-brass sm:mx-0"
+          className="group inline-flex min-h-[44px] items-center gap-2.5 text-xs font-medium tracking-widest text-muted uppercase transition-colors hover:text-brass sm:flex-col sm:gap-2"
         >
           <span>Scroll</span>
-          <span className="flex h-8 w-5 items-start justify-center rounded-full border border-[var(--border-strong)] p-1">
+          <span className="flex h-7 w-4 items-start justify-center rounded-full border border-[var(--border-strong)] p-1 sm:h-8 sm:w-5">
             <span className="scroll-cue-dot h-1.5 w-1.5 rounded-full bg-brass" />
           </span>
           <ArrowDown className="sr-only h-4 w-4" />
@@ -244,7 +304,7 @@ export function HeroSection({
         <button
           type="button"
           onClick={() => setIsPaused((prev) => !prev)}
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-surface/80 px-3.5 py-2 font-mono text-xs text-foreground backdrop-blur-md transition-colors hover:border-[var(--border-strong)] hover:text-brass"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-surface/85 px-4 py-2 font-mono text-xs text-foreground backdrop-blur-md transition-colors hover:border-[var(--border-strong)] hover:text-brass"
         >
           {isPaused ? (
             <>

@@ -92,7 +92,7 @@ export function AboutSection({
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative border-t border-[var(--border-subtle)] bg-canvas py-24 sm:py-32"
+      className="relative border-t border-[var(--border-subtle)] bg-canvas py-16 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-10 flex flex-col gap-3">

@@ -28,9 +28,17 @@ export function HeroScene({
   prefersReducedMotion,
   onPortraitReady,
 }: HeroSceneProps) {
-  const { viewport } = useThree();
-  const compact = viewport.width < 5.6;
-  const responsiveScale = Math.max(0.46, Math.min(1, viewport.width / 5.4));
+  const { size, viewport } = useThree();
+  const useCompactRibbon = size.width < 1024;
+  const isPhone = size.width < 640;
+
+  // Frame portrait cleanly across phone, portrait tablet, and desktop aspect ratios
+  const portraitScale = isPhone ? 0.68 : useCompactRibbon ? 0.84 : 1.0;
+  const portraitY = isPhone ? -0.12 : useCompactRibbon ? -0.18 : -0.46;
+  const portraitX = isPhone ? -0.08 : -0.14;
+
+  // Scale 3D orbit smoothly for landscape tablets & desktops
+  const responsiveScale = Math.max(0.68, Math.min(1, viewport.width / 6.2));
 
   return (
     <>
@@ -38,21 +46,26 @@ export function HeroScene({
         <DepthPortraitMesh
           animationRef={animationRef}
           prefersReducedMotion={prefersReducedMotion}
+          portraitScale={portraitScale}
+          portraitY={portraitY}
+          portraitX={portraitX}
           onReady={onPortraitReady}
         />
-        <IdentityOrbit3D
-          words={words}
-          animationRef={animationRef}
-          isPaused={isPaused}
-          prefersReducedMotion={prefersReducedMotion}
-          responsiveScale={responsiveScale}
-        />
+        {!useCompactRibbon && (
+          <IdentityOrbit3D
+            words={words}
+            animationRef={animationRef}
+            isPaused={isPaused}
+            prefersReducedMotion={prefersReducedMotion}
+            responsiveScale={responsiveScale}
+          />
+        )}
       </Suspense>
 
       {/* Subtle atmospheric brass studio dust motes */}
       <Sparkles
-        count={compact ? 22 : 42}
-        scale={[6.5, 4.5, 3.5]}
+        count={isPhone ? 18 : useCompactRibbon ? 28 : 42}
+        scale={[isPhone ? 3.5 : 6.5, 4.5, 3.5]}
         size={1.6}
         speed={isPaused || prefersReducedMotion ? 0 : 0.25}
         opacity={0.32}

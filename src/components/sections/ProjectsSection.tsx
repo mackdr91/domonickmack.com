@@ -43,7 +43,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-t border-[var(--border-subtle)] bg-surface/40 py-24 sm:py-32"
+      className="border-t border-[var(--border-subtle)] bg-surface/40 py-16 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -72,7 +72,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                   type="button"
                   onClick={() => setSelectedCategory(category)}
                   aria-pressed={active}
-                  className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                  className={`min-h-[40px] rounded-full border px-4 py-1.5 font-mono text-xs transition-colors ${
                     active
                       ? 'border-brass bg-brass text-canvas font-medium'
                       : 'border-[var(--border-subtle)] bg-surface text-muted hover:border-[var(--border-strong)] hover:text-foreground'

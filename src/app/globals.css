@@ -136,3 +136,34 @@ body {
   outline: 2px solid var(--accent-brass);
   outline-offset: 3px;
 }
+
+/* Smooth horizontal floating pill ticker for phone viewports */
+.mobile-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.625rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-marquee-track {
+    animation: mobileMarquee 28s linear infinite;
+  }
+
+  .mobile-marquee-track-reverse {
+    animation-direction: reverse;
+    animation-duration: 32s;
+  }
+}
+
+.mobile-marquee-paused {
+  animation-play-state: paused !important;
+}
+
+@keyframes mobileMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

@@ -4,7 +4,7 @@
  * Description: Component tests verifying the HeroSection name heading, accessible identity roles, and WCAG motion pause toggle.
  */
 
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { HeroSection } from '@/components/hero/HeroSection';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
@@ -54,8 +54,9 @@ describe('HeroSection', () => {
       '& more',
     ];
 
+    const rolesList = screen.getByRole('list', { name: /roles and disciplines/i });
     for (const label of expectedLabels) {
-      expect(screen.getByText(label)).toBeInTheDocument();
+      expect(within(rolesList).getByText(label)).toBeInTheDocument();
     }
   });
 

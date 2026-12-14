@@ -62,7 +62,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border-subtle)] text-foreground transition-colors hover:border-[var(--border-strong)] hover:text-brass md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[var(--border-subtle)] text-foreground transition-colors hover:border-[var(--border-strong)] hover:text-brass md:hidden"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -77,19 +77,26 @@ export function Navbar() {
           id="mobile-nav-menu"
           className="border-t border-[var(--border-subtle)] bg-canvas/95 px-4 py-4 backdrop-blur-md md:hidden"
         >
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-1.5">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block rounded-md px-3 py-2 font-mono text-xs uppercase tracking-[0.18em] text-foreground transition-colors hover:bg-surface hover:text-brass"
+                  className="flex min-h-[44px] items-center rounded-lg px-3.5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-foreground transition-colors hover:bg-surface hover:text-brass"
                 >
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
+          <a
+            href="#contact"
+            onClick={() => setMobileOpen(false)}
+            className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-full border border-[var(--border-strong)] bg-brass px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-canvas transition-colors hover:bg-brass-bright"
+          >
+            Get in Touch
+          </a>
         </div>
       )}
     </header>

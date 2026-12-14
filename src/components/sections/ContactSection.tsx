@@ -59,7 +59,7 @@ export function ContactSection({ email, socials }: ContactSectionProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-[var(--border-subtle)] bg-surface/40 py-24 sm:py-32"
+      className="border-t border-[var(--border-subtle)] bg-surface/40 py-16 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-12">
@@ -82,12 +82,12 @@ export function ContactSection({ email, socials }: ContactSectionProps) {
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-surface p-4">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-surface p-4 sm:flex-row sm:items-center">
+                <div className="flex min-w-0 items-center gap-3">
                   <Mail className="h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
                   <a
                     href={`mailto:${email}`}
-                    className="truncate font-mono text-sm text-foreground hover:text-brass"
+                    className="break-all font-mono text-sm text-foreground hover:text-brass sm:truncate"
                   >
                     {email}
                   </a>
@@ -95,7 +95,7 @@ export function ContactSection({ email, socials }: ContactSectionProps) {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-elevated px-3 py-1.5 font-mono text-xs text-foreground transition-colors hover:border-[var(--border-strong)] hover:text-brass"
+                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-elevated px-3.5 py-1.5 font-mono text-xs text-foreground transition-colors hover:border-[var(--border-strong)] hover:text-brass"
                 >
                   {copied ? (
                     <>
@@ -150,7 +150,7 @@ export function ContactSection({ email, socials }: ContactSectionProps) {
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-elevated px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:border-brass focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-elevated px-3.5 py-2.5 text-base text-foreground placeholder:text-muted/60 focus:border-brass focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -170,7 +170,7 @@ export function ContactSection({ email, socials }: ContactSectionProps) {
                   value={senderEmail}
                   onChange={(e) => setSenderEmail(e.target.value)}
                   placeholder="you@domain.com"
-                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-elevated px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:border-brass focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-elevated px-3.5 py-2.5 text-base text-foreground placeholder:text-muted/60 focus:border-brass focus:outline-none sm:text-sm"
                 />
               </div>
             </div>
@@ -190,7 +190,7 @@ export function ContactSection({ email, socials }: ContactSectionProps) {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell me about your infrastructure, security, or software project..."
-                className="w-full resize-y rounded-lg border border-[var(--border-subtle)] bg-elevated px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:border-brass focus:outline-none"
+                className="w-full resize-y rounded-lg border border-[var(--border-subtle)] bg-elevated px-3.5 py-2.5 text-base text-foreground placeholder:text-muted/60 focus:border-brass focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -209,7 +209,7 @@ export function ContactSection({ email, socials }: ContactSectionProps) {
             <div className="mt-6 flex items-center justify-end">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-full bg-brass px-6 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-canvas transition-colors hover:bg-brass-bright"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-brass px-6 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-canvas transition-colors hover:bg-brass-bright sm:w-auto"
               >
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Send Message</span>

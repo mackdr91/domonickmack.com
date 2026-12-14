@@ -22,12 +22,18 @@ export interface HeroAnimationState {
 interface DepthPortraitMeshProps {
   animationRef: React.MutableRefObject<HeroAnimationState>;
   prefersReducedMotion: boolean;
+  portraitScale?: number;
+  portraitY?: number;
+  portraitX?: number;
   onReady?: () => void;
 }
 
 export function DepthPortraitMesh({
   animationRef,
   prefersReducedMotion,
+  portraitScale = 1,
+  portraitY = -0.46,
+  portraitX = -0.14,
   onReady,
 }: DepthPortraitMeshProps) {
   const meshRef = useRef<THREE.Mesh>(null);
@@ -76,11 +82,11 @@ export function DepthPortraitMesh({
       ? 1
       : animationRef.current.portraitProgress;
 
-    // Stage 1: Smooth studio fade-in at resting position (no upward pop-up)
-    mesh.position.x = -0.14;
-    mesh.position.y = -0.46;
+    // Stage 1: Smooth studio fade-in at resting position (responsive across phone, tablet, and desktop)
+    mesh.position.x = portraitX;
+    mesh.position.y = portraitY;
     mesh.position.z = 0;
-    mesh.scale.set(1, 1, 1);
+    mesh.scale.set(portraitScale, portraitScale, 1);
     mesh.rotation.set(0, 0, 0);
 
     // Smooth opacity and brass rim-light fade-in
