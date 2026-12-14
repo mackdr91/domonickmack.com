@@ -21,20 +21,16 @@ export interface HeroAnimationState {
 
 interface DepthPortraitMeshProps {
   animationRef: React.MutableRefObject<HeroAnimationState>;
-  isPaused: boolean;
   prefersReducedMotion: boolean;
   onReady?: () => void;
 }
 
 export function DepthPortraitMesh({
   animationRef,
-  isPaused,
   prefersReducedMotion,
   onReady,
 }: DepthPortraitMeshProps) {
   const meshRef = useRef<THREE.Mesh>(null);
-  const smoothedMouse = useRef(new THREE.Vector2(0, 0));
-  const idleTime = useRef(0);
 
   const [colorMap, depthMap] = useLoader(THREE.TextureLoader, [
     '/images/portrait-cutout.png',
@@ -58,7 +54,7 @@ export function DepthPortraitMesh({
         uColorMap: { value: colorMap },
         uDepthMap: { value: depthMap },
         uMouse: { value: new THREE.Vector2(0, 0) },
-        uParallaxStrength: { value: 0.026 },
+        uParallaxStrength: { value: 0.0 },
         uRimIntensity: { value: 0 },
         uRevealAlpha: { value: 1 },
         uRimColor: { value: new THREE.Color('#D4AF6A') },
@@ -72,7 +68,7 @@ export function DepthPortraitMesh({
     };
   }, [shaderMaterial]);
 
-  useFrame((state, delta) => {
+  useFrame(() => {
     const mesh = meshRef.current;
     if (!mesh) return;
 
@@ -80,47 +76,21 @@ export function DepthPortraitMesh({
       ? 1
       : animationRef.current.portraitProgress;
 
-    const clampedDelta = Math.min(delta, 0.05);
-    if (!isPaused && !prefersReducedMotion) {
-      idleTime.current += clampedDelta;
-    }
-
-    // Smoothly track pointer for 2.5D parallax & subtle 3D card tilt
-    const targetX = prefersReducedMotion ? 0 : state.pointer.x;
-    const targetY = prefersReducedMotion ? 0 : state.pointer.y;
-    smoothedMouse.current.x = THREE.MathUtils.lerp(
-      smoothedMouse.current.x,
-      targetX,
-      clampedDelta * 4.5
-    );
-    smoothedMouse.current.y = THREE.MathUtils.lerp(
-      smoothedMouse.current.y,
-      targetY,
-      clampedDelta * 4.5
-    );
-
-    // Stage 1: Head & shoulders pop up cleanly from below the lower stage
+    // Stage 1: Head & shoulders pop up cleanly from below the lower stage, then rest completely still
     const baseRestingY = -0.46;
     const startY = -3.35;
-    const idleFloat =
-      isPaused || prefersReducedMotion
-        ? 0
-        : Math.sin(idleTime.current * 1.15) * 0.035;
 
     // Slight horizontal offset (-0.14) centers Domonick's head on the vertical axis
     mesh.position.x = -0.14;
-    mesh.position.y = THREE.MathUtils.lerp(startY, baseRestingY, progress) + idleFloat;
+    mesh.position.y = THREE.MathUtils.lerp(startY, baseRestingY, progress);
     mesh.position.z = 0;
 
     const scale = THREE.MathUtils.lerp(0.9, 1.0, progress);
     mesh.scale.set(scale, scale, 1);
 
-    // Subtle 3D tilt responding to pointer
-    mesh.rotation.y = smoothedMouse.current.x * 0.095;
-    mesh.rotation.x = -smoothedMouse.current.y * 0.055;
+    mesh.rotation.set(0, 0, 0);
 
-    // Update shader uniforms
-    shaderMaterial.uniforms.uMouse.value.copy(smoothedMouse.current);
+    // Update shader uniforms (static studio rim lighting, zero face distortion)
     shaderMaterial.uniforms.uRimIntensity.value = progress;
     shaderMaterial.uniforms.uRevealAlpha.value = Math.min(1, progress * 1.35);
   });

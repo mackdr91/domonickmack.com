@@ -37,7 +37,6 @@ export function HeroScene({
       <Suspense fallback={null}>
         <DepthPortraitMesh
           animationRef={animationRef}
-          isPaused={isPaused}
           prefersReducedMotion={prefersReducedMotion}
           onReady={onPortraitReady}
         />

@@ -237,9 +237,7 @@ export function HeroSection({
 
       {/* Bottom Controls: Scroll Cue + WCAG 2.2.2 Pause/Resume Motion Control */}
       <div className="relative z-20 mt-auto flex w-full max-w-6xl items-end justify-between gap-4">
-        <span className="hidden font-mono text-xs text-muted sm:inline-block">
-          Move cursor to explore 2.5D depth
-        </span>
+        <span className="hidden w-36 sm:inline-block" aria-hidden="true" />
 
         <a
           href="#about"

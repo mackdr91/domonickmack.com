@@ -164,11 +164,11 @@ function OrbitPill({
     );
     const easedReveal = 1 - Math.pow(1 - localReveal, 3);
 
-    // Slight radial expansion on entrance around head center (y = 0.08)
+    // Slight radial expansion on entrance around head center (y = 0.34)
     const expand = THREE.MathUtils.lerp(0.62, 1.0, easedReveal);
     mesh.position.set(
       orbit.x * expand,
-      0.08 + orbit.y * expand,
+      0.34 + orbit.y * expand,
       orbit.z * expand
     );
 
