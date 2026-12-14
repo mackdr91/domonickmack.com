@@ -7,8 +7,7 @@
 export type ProjectCategory =
   | 'Infrastructure'
   | 'Cybersecurity'
-  | 'AI & Software'
-  | 'Networking';
+  | 'AI & Software';
 
 export interface IdentityWord {
   id: string;
@@ -22,6 +21,7 @@ export interface IdentityWord {
 
 export interface ProjectItem {
   id: string;
+  repoName?: string;
   title: string;
   category: ProjectCategory;
   summary: string;
@@ -29,6 +29,8 @@ export interface ProjectItem {
   techStack: string[];
   repoUrl?: string;
   liveUrl?: string;
+  stars?: number;
+  updatedAt?: string;
   featured: boolean;
 }
 

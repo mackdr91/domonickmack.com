@@ -12,8 +12,11 @@ import { ContactSection } from '@/components/sections/ContactSection';
 import { ExperienceSection } from '@/components/sections/ExperienceSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
+import { fetchGitHubProjects } from '@/lib/github';
 
-export default function HomePage() {
+export default async function HomePage() {
+  const projects = await fetchGitHubProjects(PORTFOLIO_DATA.projects);
+
   return (
     <>
       <Navbar />
@@ -31,7 +34,7 @@ export default function HomePage() {
           location={PORTFOLIO_DATA.location}
           availability={PORTFOLIO_DATA.availability}
         />
-        <ProjectsSection projects={PORTFOLIO_DATA.projects} />
+        <ProjectsSection projects={projects} />
         <ExperienceSection
           experience={PORTFOLIO_DATA.experience}
           education={PORTFOLIO_DATA.education}

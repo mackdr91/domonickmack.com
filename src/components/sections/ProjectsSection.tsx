@@ -7,7 +7,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight, Github, Star } from 'lucide-react';
 import type { ProjectCategory, ProjectItem } from '@/types/portfolio';
 
 interface ProjectsSectionProps {
@@ -16,11 +16,20 @@ interface ProjectsSectionProps {
 
 const CATEGORIES: readonly ('All' | ProjectCategory)[] = [
   'All',
-  'Infrastructure',
-  'Networking',
   'Cybersecurity',
+  'Infrastructure',
   'AI & Software',
 ];
+
+function formatUpdatedDate(isoDate?: string): string | null {
+  if (!isoDate) return null;
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  });
+}
 
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<'All' | ProjectCategory>('All');
@@ -40,13 +49,13 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.26em] text-brass">
-              02 / Featured Work
+              02 / GitHub Projects
             </span>
             <h2
               id="projects-heading"
               className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
             >
-              Systems, Security &amp; Software Builds
+              Synced From @mackdr91
             </h2>
           </div>
 
@@ -103,6 +112,17 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                     </span>
 
                     <div className="flex items-center gap-3">
+                      {typeof project.stars === 'number' && project.stars > 0 && (
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-brass">
+                          <Star className="h-3.5 w-3.5" aria-hidden="true" />
+                          {project.stars}
+                        </span>
+                      )}
+                      {formatUpdatedDate(project.updatedAt) && (
+                        <span className="font-mono text-[11px] text-muted">
+                          {formatUpdatedDate(project.updatedAt)}
+                        </span>
+                      )}
                       {project.repoUrl && (
                         <a
                           href={project.repoUrl}
@@ -156,6 +176,19 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             ))}
           </div>
         )}
+
+        <div className="mt-10 flex justify-center">
+          <a
+            href="https://github.com/mackdr91?tab=repositories"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-surface px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-brass transition-colors hover:bg-brass hover:text-canvas"
+          >
+            <Github className="h-4 w-4" aria-hidden="true" />
+            <span>Explore All Repositories on GitHub</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );
