@@ -1,0 +1,138 @@
+/**
+ * Author: Domonick Mack
+ * Date: 2026-12-14
+ * Description: Obsidian & Brass Studio design tokens, typography setup, and reduced-motion-safe global styles.
+ */
+
+@import "tailwindcss";
+
+:root {
+  /* Palette Primitives */
+  --obsidian-950: #08090b;
+  --obsidian-900: #0a0b0d;
+  --obsidian-850: #101216;
+  --obsidian-800: #15181e;
+  --obsidian-700: #1f242d;
+
+  --alabaster-100: #f5f2eb;
+  --alabaster-200: #e5e0d5;
+  --stone-400: #9f9c94;
+  --stone-500: #75726b;
+
+  --brass-300: #e8cd93;
+  --brass-400: #d4af6a;
+  --brass-500: #b88e44;
+  --brass-600: #8f6b2e;
+
+  /* Semantic Tokens */
+  --bg-canvas: var(--obsidian-900);
+  --bg-surface: var(--obsidian-850);
+  --bg-elevated: var(--obsidian-800);
+  --text-primary: var(--alabaster-100);
+  --text-secondary: var(--alabaster-200);
+  --text-muted: var(--stone-400);
+  --accent-brass: var(--brass-400);
+  --accent-brass-bright: var(--brass-300);
+  --accent-brass-deep: var(--brass-500);
+  --border-subtle: rgba(212, 175, 106, 0.14);
+  --border-strong: rgba(212, 175, 106, 0.34);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-brass: var(--accent-brass);
+  --color-brass-bright: var(--accent-brass-bright);
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(212, 175, 106, 0.28);
+  color: var(--alabaster-100);
+}
+
+/* Subtle studio atmospheric vignette for the first fold */
+.studio-backdrop {
+  background:
+    radial-gradient(
+      ellipse 56% 50% at 50% 48%,
+      rgba(212, 175, 106, 0.11) 0%,
+      rgba(212, 175, 106, 0.03) 38%,
+      rgba(10, 11, 13, 0) 72%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(28, 32, 40, 0.55) 0%,
+      rgba(10, 11, 13, 1) 62%
+    ),
+    var(--bg-canvas);
+}
+
+/* Subtle metallic brass shimmer for the single-line hero name */
+.hero-name-gradient {
+  background: linear-gradient(
+    180deg,
+    #faf8f3 0%,
+    #f0eadc 58%,
+    #d4af6a 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll cue gently pulses only when reduced motion is not preferred */
+.scroll-cue-dot {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue-dot {
+    animation: scrollCuePulse 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes scrollCuePulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+/* Clean focus-visible outline for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 3px;
+}
