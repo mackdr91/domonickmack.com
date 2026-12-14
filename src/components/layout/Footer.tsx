@@ -17,7 +17,7 @@ export function Footer({ fullName }: FooterProps) {
     <footer className="border-t border-[var(--border-subtle)] bg-canvas py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
         <p className="font-mono text-xs text-muted">
-          &copy; {year} {fullName}. Crafted in Obsidian &amp; Brass.
+          &copy; {year} {fullName}.
         </p>
 
         <a
